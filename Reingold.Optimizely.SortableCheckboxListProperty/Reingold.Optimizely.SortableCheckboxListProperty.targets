@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+    <PropertyGroup>
+        <_PackageId>Reingold.Optimizely.SortableCheckboxListProperty</_PackageId>
+    </PropertyGroup>
+    <Target Name="CopyModuleContentToProjectRoot" BeforeTargets="Build">
+        <ItemGroup>
+            <ModuleContentFileToCopy Include="$(MSBuildThisFileDirectory)..\contentFiles\any\any\modules\_protected\$(_PackageId)\$(_PackageId).zip" />
+        </ItemGroup>
+        <PropertyGroup>
+            <DestinationFolder>$(MSBuildProjectDirectory)\modules\_protected\$(_PackageId)\</DestinationFolder>
+        </PropertyGroup>
+
+        <Message Text="Copying Optimizely module content for $(_PackageId) to $(DestinationFolder)" Importance="high" />
+
+        <Copy
+            SourceFiles="@(ModuleContentFileToCopy)"
+            DestinationFolder="$(DestinationFolder)"
+            SkipUnchangedFiles="true"
+            />
+    </Target>
+</Project>

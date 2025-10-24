@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="EPiServer.CMS.UI.Core" Version="12.20.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <PackageId>Reingold.Optimizely.SortableCheckboxListProperty</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Nate Olmsted</Authors>
+    <Company>Reingold</Company>
+    <Copyright>Copyright © Reingold 2025</Copyright>
+    <PackageTags>Optimizely OptimizelyModulePackage ThirdPartyAddOn</PackageTags>
+    <PackageDescription>Sortable checkboxlist property type</PackageDescription>
+    <RepositoryUrl>https://github.com/reingold-org/Optimizely-SortableCheckboxListProperty</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  
+  <Target Name="CreateModuleZip" BeforeTargets="_GetPackageFiles">
+    <PropertyGroup>
+      <_ModuleSourceDir>$(MSBuildProjectDirectory)/module/</_ModuleSourceDir>
+      <_ModuleZipFile>$(BaseOutputPath)$(Configuration)\$(TargetFramework)\$(PackageId).zip</_ModuleZipFile>
+    </PropertyGroup>
+
+    <Message Text="Creating module zip file at $(_ModuleZipFile)..." Importance="high" />
+    <ZipDirectory SourceDirectory="$(_ModuleSourceDir)" DestinationFile="$(_ModuleZipFile)" Overwrite="true" />
+
+    <ItemGroup>
+      <None Include="$(SolutionDir)/README.md">
+        <Pack>true</Pack>
+        <PackagePath>\</PackagePath>
+      </None>
+      <None Include="$(_ModuleZipFile)">
+        <Pack>true</Pack>
+        <PackagePath>contentFiles/any/any/modules/_protected/$(PackageId)/</PackagePath>
+        <PackageCopyToOutput>true</PackageCopyToOutput>
+      </None>
+      <Content Include="$(MSBuildProjectDirectory)/$(PackageId).targets">
+        <Pack>true</Pack>
+        <PackagePath>buildTransitive/</PackagePath>
+        <BuildAction>None</BuildAction>
+      </Content>
+    </ItemGroup>
+  </Target>
+</Project>
