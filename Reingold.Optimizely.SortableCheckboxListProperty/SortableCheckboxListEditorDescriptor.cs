@@ -3,12 +3,14 @@ using EPiServer.Shell.ObjectEditing.EditorDescriptors;
 
 namespace Reingold.Optimizely.SortableCheckboxListProperty;
 
-[EditorDescriptorRegistration(TargetType = typeof(IList<string>), UIHint = Constants.UIHint)]
+[EditorDescriptorRegistration(TargetType = typeof(IList<string>), UIHint = UIHint, EditorDescriptorBehavior = EditorDescriptorBehavior.PlaceLast)]
 public class SortableCheckboxListEditorDescriptor : EditorDescriptor
 {
+    public const string UIHint = "SortableCheckboxList";
+
     public SortableCheckboxListEditorDescriptor()
     {
-        ClientEditingClass = Constants.ClientEditingClass;
+        ClientEditingClass = "clientResources/SortableCheckboxList";
     }
 
     public override void ModifyMetadata(ExtendedMetadata metadata, IEnumerable<Attribute> attributes)
